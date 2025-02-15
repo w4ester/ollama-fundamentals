@@ -1,8 +1,8 @@
 import os
 import json
 import asyncio
-import random
 from ollama import AsyncClient
+import secrets
 
 
 # Load the grocery list from a text file
@@ -23,10 +23,10 @@ async def fetch_price_and_nutrition(item):
     await asyncio.sleep(0.1)  # Simulate network delay
     return {
         "item": item,
-        "price": f"${random.uniform(1, 10):.2f}",
-        "calories": f"{random.randint(50, 500)} kcal",
-        "fat": f"{random.randint(1, 20)} g",
-        "protein": f"{random.randint(1, 30)} g",
+        "price": f"${secrets.SystemRandom().uniform(1, 10):.2f}",
+        "calories": f"{secrets.SystemRandom().randint(50, 500)} kcal",
+        "fat": f"{secrets.SystemRandom().randint(1, 20)} g",
+        "protein": f"{secrets.SystemRandom().randint(1, 30)} g",
     }
 
 
@@ -194,7 +194,7 @@ You are an assistant that categorizes grocery items.
     # Step 3: Fetch a recipe for a random category using function calling
 
     # Choose a random category
-    random_category = random.choice(list(categorized_items.keys()))
+    random_category = secrets.choice(list(categorized_items.keys()))
     recipe_prompt = f"""
     Fetch a recipe for the '{random_category}' category using the 'fetch_recipe' function.
     """
