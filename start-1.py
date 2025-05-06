@@ -9,8 +9,8 @@ data = {
 }
 
 response = requests.post(
-    url, json=data, stream=True
-)  # remove the stream=True to get the full response
+    url, json=data, stream=True, 
+timeout=60)  # remove the stream=True to get the full response
 
 
 # check the response status
